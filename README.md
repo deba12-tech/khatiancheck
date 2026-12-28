@@ -36,7 +36,7 @@ KhatianCheck is an independent, mobile-first civic-tech project for West Bengal.
 > **Public beta:** Manual consistency checks, local OCR and village maps are available. Search by khatian number is intentionally unavailable until lawful, authorized access to actual Record of Rights data can be established.
 
 **Independent tool. Not a government website. Results are not legal proof of ownership.**
-
+**check here**- https://khatiancheck.vercel.app/
 ## ✨ What you can do today
 
 | Feature | Availability | Details |
