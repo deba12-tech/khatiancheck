@@ -1,0 +1,31 @@
+# Dependencies and build outputs
+**/node_modules/
+**/.next/
+**/out/
+**/dist/
+**/.vercel/
+**/.wrangler/
+**/.openai/
+**/*.tsbuildinfo
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+
+# Secrets and private records
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+**/credentials.json
+**/secrets.json
+**/private-data/
+**/database-dumps/
+**/uploads/
+**/real-records/
+**/support-exports/
+**/*.log

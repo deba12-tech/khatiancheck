@@ -1,0 +1,13 @@
+{$SITE_HOST:localhost} {
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+  }
+  request_body {
+    max_size 8MB
+  }
+  reverse_proxy web:3000 {
+    header_up X-Real-IP {remote_host}
+  }
+}

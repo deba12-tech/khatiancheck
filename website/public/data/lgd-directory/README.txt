@@ -1,0 +1,9 @@
+LOCAL GOVERNMENT DIRECTORY (LGD) — WEST BENGAL REFERENCE LOCATION ROSTER
+Original source: Ministry of Panchayati Raj, Government of India, Local Government Directory
+https://lgdirectory.gov.in/
+Official OGD LGD catalogue: https://data.gov.in/catalog/local-government-directory-lgd
+Mirror: https://ramseraph.github.io/opendata/lgd/
+The mirror explicitly makes Parquet files downloadable for use in projects. Original government data are published through OGD under the National Data Sharing and Accessibility Policy; acknowledge both original source and mirror. No private/household or ownership data is included.
+Snapshot observed 2026-12-08; mirror publication 2026-12-28. Source file URLs and SHA-256 checksums retained in index.json. Verified each checksum before extracting.
+West Bengal state code 19; 23 districts, 345 development blocks, 346 revenue subdistricts, 41,005 village roster entries and 41,454 village-to-development-block mapping rows. Mappings use original LGD district, area and village codes. All 41,005 village codes appear in the revenue and development grouping datasets; no cross-district rows admitted. Repeated mappings within a block are deduplicated by exact code. Revenue and development areas are merged only where normalized source names and full membership sets match exactly; otherwise the choices remain distinct.
+These data provide official location entities and links, NOT Banglarbhumi's complete cadastral mouza/J.L. register, individual khatians or plot boundaries. Local names and aliases are only those present in the source; no invented translations or guessed joins. Some legal land-record areas may not appear in LGD. J.L. is distinct from the LGD code. The separate NWDP map explorer remains administrative geometry and is not used to infer revenue-village links.

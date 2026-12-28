@@ -1,0 +1,4 @@
+Contact: https://khatiancheck-support.pebblychart16.chatgpt.site/
+Expires: 2027-12-28T00:00:00Z
+Preferred-Languages: en, bn
+Canonical: https://khatiancheck-wb-pilot.pebblychart16.chatgpt.site/.well-known/security.txt

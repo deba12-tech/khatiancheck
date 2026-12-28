@@ -1,0 +1,3 @@
+# Original full-stack backend reference (V10)
+
+This is the earlier FastAPI OCR, PostgreSQL, Next.js API route and admin implementation. It is preserved separately as reference for a future authorized data integration. It is not what is deployed in the public browser beta, and is not a standalone ready-to-deploy application. Reconcile it with the latest website, dependency versions, data permissions and actual deployment configuration before enabling server features. All seed data is fictional. The .env.example contains placeholders, never production secrets. Do not run the legacy server against public traffic without a fresh security review.

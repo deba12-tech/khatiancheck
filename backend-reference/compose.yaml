@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: khatian
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: khatian
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U khatian -d khatian"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  ocr:
+    build: ./ocr
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    mem_limit: 768m
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://localhost}
+    environment:
+      DATABASE_URL: postgresql://khatian:${POSTGRES_PASSWORD}@db:5432/khatian
+      OCR_URL: http://ocr:8000
+      RATE_LIMIT_SECRET: ${RATE_LIMIT_SECRET:?set RATE_LIMIT_SECRET}
+      ADMIN_USER: ${ADMIN_USER:?set ADMIN_USER}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      TRUST_PROXY: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+      ocr:
+        condition: service_started
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      SITE_HOST: ${SITE_HOST:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

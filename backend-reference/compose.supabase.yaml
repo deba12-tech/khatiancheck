@@ -1,0 +1,40 @@
+services:
+  ocr:
+    build: ./ocr
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    mem_limit: 768m
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://localhost}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set dedicated Supabase app role URL}
+      DATABASE_SSL_CA_B64: ${DATABASE_SSL_CA_B64:?set Supabase CA certificate as base64}
+      OCR_URL: http://ocr:8000
+      RATE_LIMIT_SECRET: ${RATE_LIMIT_SECRET:?set RATE_LIMIT_SECRET}
+      ADMIN_USER: ${ADMIN_USER:?set ADMIN_USER}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      TRUST_PROXY: "true"
+    depends_on:
+      ocr:
+        condition: service_started
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      SITE_HOST: ${SITE_HOST:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+volumes:
+  caddy_data:
+  caddy_config:
